@@ -1,5 +1,13 @@
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
+const game = {
+    worldWidth: 800,
+    worldHeight: 600
+};
+
+const playableArea = document.getElementById("playable_area");
+const ctx = playableArea.getContext("2d");
+
+playableArea.width = game.worldWidth;
+playableArea.height = game.worldHeight;
 
 const keys = new Set();
 
@@ -11,6 +19,7 @@ window.addEventListener("keyup", (event) => {
     keys.delete(event.code);
 });
 
+// I want to at least get a reference of the canvas width and height here so I can use it for out of bounds calculation
 
 
 const myRect = {
@@ -24,14 +33,15 @@ const myRect = {
 function update()
 {
 if (keys.has("KeyD")) {
+
+    if(myRect.x + myRect.width < game.worldWidth)
         myRect.x += myRect.speed;
-    }
-    
+    }    
 }
 
 function render()
 {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, playableArea.width, playableArea.height);
     ctx.fillStyle = "green";
     ctx.fillRect(myRect.x, myRect.y, myRect.width, myRect.height);
 }

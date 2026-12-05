@@ -1,0 +1,19 @@
+
+.site-container
+{
+    display:flex;
+    width: 100%;
+    max-width: 800px;
+    min-height: 100vh;
+    margin: 0 auto;
+    justify-content: center;
+    text-align: center;
+    padding : 0%;
+    flex-direction : column;
+}
+
+#playable_area{
+    display:block;
+    border: solid 4px blueviolet;
+    max-width: 100%;
+}

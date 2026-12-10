@@ -27,16 +27,52 @@ const myRect = {
     y : 10,
     width: 100,
     height: 100,
-    speed : 1
+    speed : 5
+};
+
+const goalRect = {
+    x: 200,
+    y : 200,
+    width: 25,
+    height: 25
 };
 
 function update()
 {
-if (keys.has("KeyD")) {
+    playerInput();
+
+
+}
+
+
+
+function playerInput()
+{
+    if (keys.has("KeyD")) {
 
     if(myRect.x + myRect.width < game.worldWidth)
+    {
         myRect.x += myRect.speed;
-    }    
+    }
+}
+if (keys.has("KeyA")){
+    if(myRect.x > 0){
+        myRect.x -= myRect.speed;
+    }
+}
+if(keys.has("KeyW")){
+    if(myRect.y > 0){
+        myRect.y -= myRect.speed;
+    }
+}
+
+if(keys.has("KeyS"))
+{
+    if(myRect.y + myRect.height < game.worldHeight)
+    {
+        myRect.y += myRect.speed;
+    }
+}
 }
 
 function render()
@@ -44,6 +80,9 @@ function render()
     ctx.clearRect(0, 0, playableArea.width, playableArea.height);
     ctx.fillStyle = "green";
     ctx.fillRect(myRect.x, myRect.y, myRect.width, myRect.height);
+
+    ctx.fillStyle = "blue";
+    ctx.fillRect(goalRect.x, goalRect.y, goalRect.width, goalRect.height);
 }
 
 
